@@ -38,3 +38,24 @@ The agreed rendering convention applies to all calculus activities and future ma
 
 
 For all interactive apps, audit controls in every tab and mode: show a control only when it changes an available, visible feature. Hide surface transparency for curves, scalar-value points, vector fields, and hidden surfaces. Check embedded activities too. Keep density sliders, legends, zoom buttons, and camera controls in separate non-overlapping layout regions at all supported viewport sizes.
+
+## Space curves
+
+Use the same camera-relative lighting for mathematical curves and lines in
+3D as in the lesson plots. The standalone pages embed the identical
+`<script data-curve-lighting>` from `geometric-concepts.html`. Keep those
+copies synchronized, including the Function Types view inside Function
+Composition. The helper works offline.
+
+- Call `CurveLighting.layer(ctx, scale)` with CSS pixels per camera depth
+  unit. Project points as [screen x, screen y, depth toward the viewer].
+  Feed intersecting curves to a single layer so camera depth resolves
+  crossings independent of drawing order. Preserve the color of each formula.
+- Draw a rounded, smoothly lit stroke of constant screen width. Use about
+  4.5 CSS pixels for principal curves and finer strokes for families and
+  projections. Keep planar plots, grids, dashed guides, and vector arrows
+  in their normal styles.
+- Use the scene's surface depth and transparency for occlusion. A curve on
+  a surface should remain visible, and a section behind it should respect
+  the transparency setting. Check rotated views, an end-on view, crossing
+  order, zoom, and the embedded version of each affected activity.
